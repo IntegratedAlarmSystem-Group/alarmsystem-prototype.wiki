@@ -24,3 +24,9 @@ IAS binaries will be installed in the IAS_ROOT folder. The structure of the fold
 In addition to that environment variables, before building the sources or runnning the IAS, you must source the `ias-bash-profile.sh` that you can find in `Tools/config`
 
 To build the IAS, go into the main folder of the project and launch `ant build`. It will go through all the source modules, build and install.
+
+## How to run the tests
+
+Each IAS module has (or should have) tests associated with it. Unit tests are in the `test` folder of the module and they serve to check the correctness of the code and as examples so we kindly suggest you to look at the tests to see how the code in the `src` folder is supposed to work and be used.
+
+To run a test of a module, go into the `test` folder of the module the run `ant build test`.
