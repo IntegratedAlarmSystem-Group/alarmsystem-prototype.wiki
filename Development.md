@@ -1,10 +1,8 @@
-# Development
-
 This wiki page guides the developers through the development of the IAS.
 
 Before contributing to the IAS code, you must be confident with the checkout, build and run process of the IAS as explained in the [[build and run howto|Build-and-run]] wiki page.
 
-## Programming languages
+# Programming languages
 
 The prototype is written in java, scala and python.
 - scala is more concise then java, strongly typed and offers a lot of sugar that can shorten the writing of the tool. Note that the fact that the prototype is mainly written in scala does not mean at all that the final version of the alarm system will be written in scala.
@@ -25,7 +23,7 @@ Java pros'
 
 The discussion about which to prefer could last forever...
 
-### Python
+## Python
 
 Python is used instead of bash scripts whenever possible.
 
@@ -33,7 +31,7 @@ We use object oriented python capabilities. In general when a new functionality 
 
 As CentOS currently ships v2.7 we stick with such version for the time being but we must consider v3.x for delivering the final version of the alarm system.
 
-## Source code structure
+# Source code structure
 
 IAS source code is composed of several modules: during the build, ant navigates through each module to build and install. Module dependency is in the `iasModules` property of the top level `build.xml`
 
@@ -60,7 +58,7 @@ Scala and java jars as well as python modules go in the `lib` folder; scala and 
 
 The integration area (pointed by IAS_ROOT environment variable) is very similar to the structure of a module that is defined in a template file (`Tools/config/FoldersOfAModule.template`). Integration area has additional folders needed at runtime like the one to store the logs.
 
-## Building with ant
+# Building with ant
 
 [ant](http://ant.apache.org/) drives the build of the sources in the `src` and `test` folders of each module.
 To avoid code replication and make `build.xml` in each folder easier and shorter, IAS provides a XML file that makes the life of developer easier: `CommonAnt.xml`.
