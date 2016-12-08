@@ -61,3 +61,30 @@ Scala or java jars are stored in the `lib` folder; scala and java classes genera
 - config: config files
 
 The integration area (pointed by IAS_ROOT environment variable) is very similar to the structure of a module that is defined in a template file (`Tools/config/FoldersOfAModule.template`). Integration area has additional folders needed at runtime like the one to store the logs.
+
+## Building with ant
+
+The build of the sources in the `src` and `test` folder of each module are run by ant. To avoid code replication and make `build.xml` in each folder easier, IAS provides a XML file that makes the life of developer easier: `CommonAnt.xml`.
+
+The following snippet shows the `build.xml` of a module looks like.
+
+~~~xml
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="Component" default="build" basedir=".">
+	
+	<property environment="env" />
+	<property name="iasRoot" value="${env.IAS_ROOT}" />
+	<include file="${iasRoot}/config/CommonAnt.xml" as="ias" />
+	
+	<property name="scalaJarName" value="ias-component.jar"/>
+	<property name="javaJarName" value="ias-component-java.jar"/>
+	
+	<target name="clean" depends="ias.clean" />
+		
+	<target name="install" depends="ias.install" />
+	
+	<target name="build" depends="ias.build" />
+	
+</project>
+~~~
+
