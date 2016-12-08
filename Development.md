@@ -96,12 +96,20 @@ In the same way, java sources are compiled in a jar file named `ias-component-ja
 The jar files include also the sources.
 `CommonAnt.xml` transparently takes care of building details like for example it provides java sources to the scala compiler.
 
-clean, install and build tags do nothing else then delegating to their implementation in `CommonAnt.xml` but allows for customization.
-Bash and python scripts and modules are all installed automatically without the need to set a property.
-
-ant property name | Property value | Usage
+ant property name | ant property value | Usage
 ------------ | ------------- | -------------
 scalaJarName | The name of a jar | Compile scala sources in the jar with the given name
 javaJarName | The name of a jar | Compile java sources in the jar with the given name
 exttools | A comma separated list of jars | Install the named third party jars in lib/ExtTools
 
+clean, install and build tags do nothing else then delegating to their implementation in `CommonAnt.xml` plus allow for customization.
+Bash and python scripts and modules are all installed automatically without the need to set a property.
+* **build**: 
+  * compiles java and scala sources in the `classes` folder
+  * writes a jar file for scala classes and one for java classes in the `lib` folder
+  * copy python modules from src/python to `lib/python` 
+  * copy python and bash executables in `bin`
+* **install**: copies executables (in bin) and libraries in 'lib' in the integration areas pointed by `$IAS_ROOT`
+* **clean**: remove temporary files generated during the build and all the binaries and libraries in `bin` and 'lib'
+
+Note that running clean removes all the generated binaries and libraries independently if it runs from the src or test folder.
