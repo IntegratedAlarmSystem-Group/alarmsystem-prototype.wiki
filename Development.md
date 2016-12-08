@@ -88,3 +88,17 @@ The following snippet shows the `build.xml` of a module looks like.
 </project>
 ~~~
 
+First lines till `include` are pretty standard and must always be included.
+
+Scala sources are compiled in a jar file named `ias-component.jar` as indicated by the `scalaJarName` property. In the same way, java source are compil;ed in a jar file named `ias-component-java.jar`  as indicated by the `javaJarName` property. The jars files include also the sources.
+`CommonAnt.xml` takes care of the building like for example it provides java sources to the scala compiler.
+
+clean, install and build tags do nothing else the delegating to their implementation in `CommonAnt.xml`.
+Bahs and python script and modules are all installed automatically without the need to set a property.
+
+ant property | Content | Meaning
+------------ | ------------- | -------------
+scalaJarName | The name of a jar | Compile scala sources in the jar with the given name
+javaJarName | The name of a jar | Compile java sources in the jar with the given name
+exttools | A comma separated list of jars | Install the third party jars in lib/ExtTools
+
