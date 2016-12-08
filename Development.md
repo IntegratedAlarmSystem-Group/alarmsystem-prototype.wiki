@@ -25,8 +25,6 @@ Java pros'
 
 The discussion about which to prefer could last forever...
 
-[ant](http://ant.apache.org/) is the build tool.
-
 ### Python
 
 Python is used instead of bash scripts whenever possible.
@@ -64,7 +62,7 @@ The integration area (pointed by IAS_ROOT environment variable) is very similar 
 
 ## Building with ant
 
-ant drives the build of the sources in the `src` and `test` folders of each module.
+[ant](http://ant.apache.org/) drives the build of the sources in the `src` and `test` folders of each module.
 To avoid code replication and make `build.xml` in each folder easier and shorter, IAS provides a XML file that makes the life of developer easier: `CommonAnt.xml`.
 
 The following snippet shows how the `build.xml` of a module looks like.
