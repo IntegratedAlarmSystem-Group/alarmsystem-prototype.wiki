@@ -8,4 +8,4 @@ The IAS source code is released under the [LGPL](https://www.gnu.org/licenses/lg
 
 More informations in the following twiki pages:
 - [How to build and run](https://github.com/IntegratedAlarmSystem-Group/alarmsystem-prototype/wiki/Build-and-run#how-to-build-and-run-the-ias): explains the steps needed for build and running the IAS.
-- [Development]: notes for developers
+- [[Development]]: notes for developers
