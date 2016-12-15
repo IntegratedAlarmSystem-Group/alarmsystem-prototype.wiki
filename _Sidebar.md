@@ -1,1 +1,1 @@
-![ESO logo](https://integratedalarmsystem-group.github.io/images/eso-logo.gif) ![ESO logo](https://integratedalarmsystem-group.github.io/images/alma.jpg)
+[<img src="https://integratedalarmsystem-group.github.io/images/eso-logo.gif">(http://www.eso.org)
